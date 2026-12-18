@@ -10,8 +10,8 @@
 class GitTmexclude < Formula
   desc "Keep what git ignores out of Time Machine, but back up the files that matter"
   homepage "https://github.com/tnayuki/git-tmexclude"
-  url "https://github.com/tnayuki/git-tmexclude/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "f80a4cd18ae85b9a87e9ba4b1a20856ac669cd7dc07f3e316eb9e3e61c1986ba"
+  url "https://github.com/tnayuki/git-tmexclude/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "65dc5d940717171babbf0176812ce5450df0c9c304583233e88e9d9dd6c53c5f"
   license "MIT"
 
   # Time Machine and the exclusion attribute are macOS's. The script runs on the Xcode Command
@@ -29,11 +29,13 @@ class GitTmexclude < Formula
       Nothing is protected until you say so. Before excluding anything, write what must stay
       backed up as tmexclude.keep in ~/.gitconfig (see the README for a starting point), then:
 
-        git tmexclude --all -n     # read what would be excluded under ~/Developer
+        git tmexclude --all -n     # read what would change under ~/Developer
         git tmexclude --install    # from now on, after every commit, checkout, merge and rewrite
         git tmexclude --all        # once, for the repositories you already have
 
       --all looks under ~/Developer unless you give it a directory (git tmexclude --all DIR).
+      The hook only adds exclusions. After editing keep, run git tmexclude --all again: it
+      also takes off the exclusions the rules no longer want.
       The hook is global: once installed, it runs in every repository, wherever it is.
       It needs git 2.54 or later (git --version); --install refuses on an older git.
     EOS
@@ -47,7 +49,7 @@ class GitTmexclude < Formula
     system "git", "-C", testpath/"r", "config", "tmexclude.keep", ".env"
     repo = Shellwords.escape(testpath/"r")
     planned = shell_output("#{bin}/git-tmexclude -n -C #{repo}")
-    assert_match "#{testpath}/r/build", planned
+    assert_match "exclude #{testpath}/r/build", planned
     refute_match ".env", planned
   end
 end
