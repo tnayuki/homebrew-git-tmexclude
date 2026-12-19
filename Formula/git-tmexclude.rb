@@ -10,8 +10,8 @@
 class GitTmexclude < Formula
   desc "Keep what git ignores out of Time Machine, but back up the files that matter"
   homepage "https://github.com/tnayuki/git-tmexclude"
-  url "https://github.com/tnayuki/git-tmexclude/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "65dc5d940717171babbf0176812ce5450df0c9c304583233e88e9d9dd6c53c5f"
+  url "https://github.com/tnayuki/git-tmexclude/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "c993ed78ed2f682f4a55643b5992c2c6c91cb927364c7092193703a26b93dfdf"
   license "MIT"
 
   # Time Machine and the exclusion attribute are macOS's. The script runs on the Xcode Command
